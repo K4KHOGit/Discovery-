@@ -1,12 +1,25 @@
 # Firmware (ESP32-S3 display)
 
-Code for the Makerfabs ESP32-S3 Parallel TFT 4.3" (V3.2) that draws the Discovery+ screen.
+PlatformIO project for the Makerfabs ESP32-S3 Parallel TFT 4.3" (V3.2). Receive-only: it shows data sent by `dplus` over Wi-Fi.
 
-**To add:** the display sketch or project, the library list with versions, and the board settings used to flash it.
+| File | What it is |
+|---|---|
+| `platformio.ini` | Board settings and pinned versions |
+| `src/main.cpp` | Screen pages (MAIN, CW, COLOR, GPS/DATA) |
+| `src/net.cpp`, `net.h` | Wi-Fi and data link |
+| `src/scripts.h` | CW guides for POTA/SOTA. Replace `N0CALL` and `(ST)` with your own |
+| `src/touch.h` | GT911 touch reader |
+| `src/battery.h` | Optional MAX17048 fuel gauge (untested, none fitted yet) |
+| `src/secrets.example.h` | Template for your settings |
 
-## Flashing (quick notes)
-- Connect the **USB-TTL** port (CP2104) to the computer. Auto-reset normally handles boot mode.
-- If flashing fails: hold **BOOT**, tap **RST**, release **BOOT**, then flash again.
-- Pin map and port details: [../docs/board-reference.md](../docs/board-reference.md)
+## Libraries
+- platform `espressif32@6.3.2` (Arduino framework)
+- Arduino_GFX `v1.3.1` (newer versions broke the pin setup, per Makerfabs notes)
+- ArduinoJson `7.4.3`
 
-> Don't commit Wi-Fi passwords. Keep them in a `secrets.h` (or similar) file that's listed in `.gitignore`, and commit a `secrets.example.h` with placeholder values instead.
+## Build and flash
+1. `cp src/secrets.example.h src/secrets.h` and fill in your Wi-Fi, Pi name or address, and token. `secrets.h` is git-ignored.
+2. `pio run`
+3. `pio run -t upload --upload-port /dev/ttyUSB0` (use the CP2104 USB port)
+
+If flashing fails: hold **BOOT**, tap **RST**, release **BOOT**, then try again. Pin map: [../docs/board-reference.md](../docs/board-reference.md)

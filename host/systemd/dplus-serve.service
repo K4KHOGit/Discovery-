@@ -1,0 +1,20 @@
+[Unit]
+Description=Discovery+ telemetry server (feeds the TX-500MP monitor screen over Wi-Fi)
+Wants=network-online.target
+After=network-online.target radio-rigctld.service
+
+[Service]
+Type=simple
+User=YOUR_USER
+ExecStartPre=/bin/sleep 10
+WorkingDirectory=/home/YOUR_USER/discovery-plus-beta
+Environment=PYTHONPATH=/home/YOUR_USER/discovery-plus-beta
+Environment=DPLUS_BT_MAC=XX:XX:XX:XX:XX:XX
+# use your own user id (id -u)
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/bin/python3 -m dplus serve --live --iface wlan0 --token-file /home/YOUR_USER/discovery-plus-beta/.display-token --hz 5
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

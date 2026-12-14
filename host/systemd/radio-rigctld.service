@@ -1,0 +1,16 @@
+[Unit]
+Description=Shared CAT broker for the TX-500MP (Link500 Bluetooth rfcomm0)
+Documentation=man:rigctld(1)
+Requires=link500-rfcomm.service
+After=link500-rfcomm.service bluetooth.service
+
+[Service]
+Type=simple
+User=YOUR_USER
+ExecStart=/usr/bin/rigctld -m 2014 -r /dev/rfcomm0 -s 9600 -t 4532 -T 127.0.0.1
+Restart=on-failure
+RestartSec=15
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

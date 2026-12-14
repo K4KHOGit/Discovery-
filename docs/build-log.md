@@ -50,3 +50,9 @@ and what was learned. Newest entries at the bottom.
 
 ## 2026-12-13: GitHub
 - Started this repo to share the project and keep a record of the work.
+
+## 2026-12-12: First real CW copy
+- The display decoded a strong on-air CW signal, watched from another room. Weak signals are still untested.
+- Lesson: a service started at boot needs `XDG_RUNTIME_DIR`, or it cannot reach the sound system. Frequency worked, audio did not.
+- Lesson: polling a down Bluetooth link every second piled up hundreds of connection attempts in `rigctld`. `dplus` now waits 60 s after a failure.
+- Lesson: only one device can hold the Link500MP. A second computer will keep the Pi out.

@@ -17,3 +17,10 @@ Thumbs.db
 # Slicer output (keep the STL/STEP, not machine-specific gcode)
 *.gcode
 *.3mf.bak
+
+# Local secrets, backups, recordings
+.display-token
+*.bak
+*.bak-*
+captures/
+*.wav

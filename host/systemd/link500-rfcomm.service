@@ -1,0 +1,13 @@
+[Unit]
+Description=Link500 Bluetooth serial binding for CAT
+Requires=bluetooth.service
+After=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env rfcomm bind rfcomm0 XX:XX:XX:XX:XX:XX 1
+ExecStop=/usr/bin/env rfcomm release rfcomm0
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
