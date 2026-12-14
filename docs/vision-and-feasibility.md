@@ -15,7 +15,7 @@ _Captured 2026-11-28 from the concept poster. Updated 2026-12-08 (bench install)
 - USB edge order (board labels, from the Grove end toward the SD end): SPK, BAT, USB-NATIVE, USB, RST, BOOT. Case-frame y positions (rear view, measured from centre, from fit photos): BAT ≈ −31.4, USB-C ≈ −16.7 and −4.8, RST ≈ +4.3, BOOT ≈ +11.3 mm. microSD is on the top edge, 2× Grove on the bottom edge, and the ESP32-S3 antenna at the right edge.
 - PCB width 67.2 mm. Module 67.3 × 105.4 mm. Nominal glass 67.2 × 105.5 mm. Visible LCD ~55.3 × 94.4 mm.
 - microSD: the card sits ~8–9.5 mm behind the case front face. The socket reaches further toward +x than first measured (right, looking at the top edge with the screen side up).
-- Battery chosen: JLJLUP LP103665, 3.7 V 3000 mAh 11.1 Wh (~10 mm thick). The fittings so far used an EEMB LP963450 1800 mAh. The board's BAT connector has − / + marked on the silkscreen.
+- Battery chosen (2026-12-13): ETWOWUP 1S LiPo, 3.7 V 3000 mAh 11.1 Wh, JST 1.25 plug, built-in protection. Ordered; size and fit not yet checked (the earlier choice, a JLJLUP LP103665, was dropped over the connector). The fittings so far used an EEMB LP963450 1800 mAh. The board's BAT connector has − / + marked on the silkscreen.
 - Rear passive steel ring, 56 OD / 46 ID / 0.4 mm. It's not a magnet, so mounts need magnets.
 
 ## Enclosure history

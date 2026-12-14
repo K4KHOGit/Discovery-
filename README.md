@@ -56,7 +56,7 @@ that friends of any skill level can follow along, build one, or borrow ideas.
 | Link500MP-MKII | Bluetooth CAT + audio accessory |
 | Raspberry Pi (or any Linux computer) | Runs rigctld, the decoders and `dplus` |
 | Makerfabs ESP32-S3 Parallel TFT with Touch 4.3" **V3.2** | 800×480 screen, Wi-Fi, LiPo charger built in |
-| 1S LiPo, protected (3000 mAh planned) | Internal battery; check polarity before plugging in |
+| ETWOWUP 1S LiPo, 3.7 V 3000 mAh 11.1 Wh, JST 1.25 plug, built-in protection | Internal battery (ordered, not yet fitted); check polarity before plugging in |
 | 3D-printed enclosure | PLA+, two-piece, serviceable |
 
 Full board details: [docs/board-reference.md](docs/board-reference.md)

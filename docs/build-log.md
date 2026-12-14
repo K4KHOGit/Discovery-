@@ -56,3 +56,9 @@ and what was learned. Newest entries at the bottom.
 - Lesson: a service started at boot needs `XDG_RUNTIME_DIR`, or it cannot reach the sound system. Frequency worked, audio did not.
 - Lesson: polling a down Bluetooth link every second piled up hundreds of connection attempts in `rigctld`. `dplus` now waits 60 s after a failure.
 - Lesson: only one device can hold the Link500MP. A second computer will keep the Pi out.
+
+## 2026-12-13: Choosing the battery
+- The catch was the connector: the pack needs a **JST 1.25** plug to fit the board.
+- Tried some older, smaller cells on hand first. Powering from an external USB-C supply was not practical, so an internal 3.7 V LiPo it is (the board takes either).
+- Ordered: ETWOWUP 1S LiPo, 3.7 V 3000 mAh 11.1 Wh, JST 1.25 plug, built-in protection.
+- Still to do: measure it, check polarity with a meter, confirm charging on V3.2, and test the case fit.
